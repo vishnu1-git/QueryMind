@@ -1,0 +1,442 @@
+{
+  "documents": [
+    {
+      "table_name": "customers",
+      "description": "Table 'customers' with columns: id, name, email, city, created_at",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "is_primary_key": true,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: INTEGER"
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: TEXT"
+        },
+        {
+          "name": "email",
+          "type": "TEXT",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: TEXT"
+        },
+        {
+          "name": "city",
+          "type": "TEXT",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: TEXT"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: TIMESTAMP"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "sample_rows": [
+        {
+          "id": 1,
+          "name": "Alice Smith",
+          "email": "alice@gmail.com",
+          "city": "New York",
+          "created_at": "2026-06-07 10:59:14"
+        },
+        {
+          "id": 2,
+          "name": "Bob Jones",
+          "email": "bob@yahoo.com",
+          "city": "San Francisco",
+          "created_at": "2026-06-07 10:59:14"
+        },
+        {
+          "id": 3,
+          "name": "Charlie Brown",
+          "email": "charlie@gmail.com",
+          "city": "Chicago",
+          "created_at": "2026-06-07 10:59:14"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "table_name": "products",
+      "description": "Table 'products' with columns: id, name, price, category, stock",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "is_primary_key": true,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: INTEGER"
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: TEXT"
+        },
+        {
+          "name": "price",
+          "type": "REAL",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: REAL"
+        },
+        {
+          "name": "category",
+          "type": "TEXT",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: TEXT"
+        },
+        {
+          "name": "stock",
+          "type": "INTEGER",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: INTEGER"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "sample_rows": [
+        {
+          "id": 1,
+          "name": "MacBook Pro 14",
+          "price": 1999.99,
+          "category": "Electronics",
+          "stock": 15
+        },
+        {
+          "id": 2,
+          "name": "iPhone 15 Pro",
+          "price": 999.99,
+          "category": "Electronics",
+          "stock": 30
+        },
+        {
+          "id": 3,
+          "name": "Noise Cancelling Headphones",
+          "price": 299.99,
+          "category": "Electronics",
+          "stock": 50
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "table_name": "orders",
+      "description": "Table 'orders' with columns: id, customer_id, order_date, total_amount",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "is_primary_key": true,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: INTEGER"
+        },
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "reference_table": "customers",
+          "reference_column": "id",
+          "description": "Type: INTEGER"
+        },
+        {
+          "name": "order_date",
+          "type": "TIMESTAMP",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: TIMESTAMP"
+        },
+        {
+          "name": "total_amount",
+          "type": "REAL",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: REAL"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "customer_id",
+          "reference_table": "customers",
+          "reference_column": "id"
+        }
+      ],
+      "sample_rows": [
+        {
+          "id": 1,
+          "customer_id": 1,
+          "order_date": "2026-05-09 16:29:14",
+          "total_amount": 2299.98
+        },
+        {
+          "id": 2,
+          "customer_id": 2,
+          "order_date": "2026-05-11 16:29:14",
+          "total_amount": 1069.97
+        },
+        {
+          "id": 3,
+          "customer_id": 3,
+          "order_date": "2026-05-13 16:29:14",
+          "total_amount": 349.99
+        }
+      ],
+      "relationships": [
+        "orders.customer_id references customers.id"
+      ]
+    },
+    {
+      "table_name": "order_items",
+      "description": "Table 'order_items' with columns: id, order_id, product_id, quantity, price",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "is_primary_key": true,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: INTEGER"
+        },
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "reference_table": "orders",
+          "reference_column": "id",
+          "description": "Type: INTEGER"
+        },
+        {
+          "name": "product_id",
+          "type": "INTEGER",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "reference_table": "products",
+          "reference_column": "id",
+          "description": "Type: INTEGER"
+        },
+        {
+          "name": "quantity",
+          "type": "INTEGER",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: INTEGER"
+        },
+        {
+          "name": "price",
+          "type": "REAL",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: REAL"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "product_id",
+          "reference_table": "products",
+          "reference_column": "id"
+        },
+        {
+          "column": "order_id",
+          "reference_table": "orders",
+          "reference_column": "id"
+        }
+      ],
+      "sample_rows": [
+        {
+          "id": 1,
+          "order_id": 1,
+          "product_id": 1,
+          "quantity": 1,
+          "price": 1999.99
+        },
+        {
+          "id": 2,
+          "order_id": 1,
+          "product_id": 3,
+          "quantity": 1,
+          "price": 299.99
+        },
+        {
+          "id": 3,
+          "order_id": 2,
+          "product_id": 2,
+          "quantity": 1,
+          "price": 999.99
+        }
+      ],
+      "relationships": [
+        "order_items.product_id references products.id",
+        "order_items.order_id references orders.id"
+      ]
+    },
+    {
+      "table_name": "reviews",
+      "description": "Table 'reviews' with columns: id, product_id, customer_id, rating, comment, created_at",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "is_primary_key": true,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: INTEGER"
+        },
+        {
+          "name": "product_id",
+          "type": "INTEGER",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "reference_table": "products",
+          "reference_column": "id",
+          "description": "Type: INTEGER"
+        },
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "reference_table": "customers",
+          "reference_column": "id",
+          "description": "Type: INTEGER"
+        },
+        {
+          "name": "rating",
+          "type": "INTEGER",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: INTEGER"
+        },
+        {
+          "name": "comment",
+          "type": "TEXT",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: TEXT"
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "reference_table": null,
+          "reference_column": null,
+          "description": "Type: TIMESTAMP"
+        }
+      ],
+      "primary_keys": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "customer_id",
+          "reference_table": "customers",
+          "reference_column": "id"
+        },
+        {
+          "column": "product_id",
+          "reference_table": "products",
+          "reference_column": "id"
+        }
+      ],
+      "sample_rows": [
+        {
+          "id": 1,
+          "product_id": 1,
+          "customer_id": 1,
+          "rating": 5,
+          "comment": "Absolutely amazing laptop! Extremely fast and great screen.",
+          "created_at": "2026-06-07 10:59:14"
+        },
+        {
+          "id": 2,
+          "product_id": 2,
+          "customer_id": 2,
+          "rating": 4,
+          "comment": "Great phone, but battery life could be slightly better.",
+          "created_at": "2026-06-07 10:59:14"
+        },
+        {
+          "id": 3,
+          "product_id": 3,
+          "customer_id": 1,
+          "rating": 5,
+          "comment": "Superb sound quality and active noise cancellation is top notch.",
+          "created_at": "2026-06-07 10:59:14"
+        }
+      ],
+      "relationships": [
+        "reviews.customer_id references customers.id",
+        "reviews.product_id references products.id"
+      ]
+    }
+  ],
+  "embeddings": [
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
+}
